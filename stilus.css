@@ -449,3 +449,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
   .jogi-torzs { display: block; width: 100%; }
   .jog h2, .jog h3, .jog dt { break-after: avoid; }
 }
+/* Márkalogók – alaphelyzetben zöld, rámutatáskor eredeti szín */
+.markasor img {
+  filter: grayscale(1) brightness(.62) contrast(8)
+          invert(32%) sepia(100%) hue-rotate(118deg) saturate(310%);
+  transition: filter .35s ease, transform .35s ease;
+}
+
+.markasor img:hover,
+.markasor img:active {
+  filter: none;
+  transform: scale(1.05);
+}
