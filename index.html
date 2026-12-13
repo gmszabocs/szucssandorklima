@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szűcs Sándor – Klímaszerelés és karbantartás Miskolcon</title>
+  <meta name="description" content="Klímatelepítés, tisztítás és karbantartás Miskolcon és környékén. Nézd meg az irányárakat, és kérj személyre szabott ajánlatot.">
+  <link rel="icon" href="Képek/logo.svg">
+  <link rel="stylesheet" href="stilus.css">
+  <script src="oldal.js" defer></script>
+  <script src="kalkulator.js" defer></script>
+</head>
+<body id="kezdes">
+  <!-- A fejléc és a lábléc ugyanazt a logo.svg fájlt használja. -->
+  <header class="fejlec">
+    <a href="#kezdes"><img class="logo" src="Képek/logo.svg" alt="Szűcs Sándor"></a>
+    <nav id="menu" aria-label="Főmenü">
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#arak">Árak</a>
+      <a href="#referenciak">Referenciák</a>
+      <a href="#rolam">Rólam</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <a class="gomb kalk-link" href="#kalkulator">Kalkulátor</a>
+    <a class="gomb hivas" href="tel:+36307870200" aria-label="Szűcs Sándor hívása, 06 30 787 0200">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3H4.4A1.5 1.5 0 0 0 3 4.7 18 18 0 0 0 19.3 21a1.5 1.5 0 0 0 1.7-1.5v-3.1a1.5 1.5 0 0 0-1.1-1.5l-3.5-.9a1.5 1.5 0 0 0-1.5.4l-1.4 1.4a15 15 0 0 1-5.3-5.3l1.4-1.4a1.5 1.5 0 0 0 .4-1.5l-.9-3.5A1.5 1.5 0 0 0 7.6 3Z"/></svg>
+      <span>06 30 787 0200</span>
+    </a>
+    <button class="menu-gomb" aria-expanded="false" aria-controls="menu" aria-label="Menü">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="nyito">
+      <svg class="szel" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="feny">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".45" stop-color="white" stop-opacity=".85"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <g id="aramlat" stroke="url(#feny)">
+            <path d="M615 137C485 450 90 215 -50 525"/>
+            <path d="M632 137C490 465 100 213 -50 557"/>
+            <path d="M650 137C510 485 95 208 -50 590"/>
+            <path d="M670 137C535 505 90 200 -50 630"/>
+          </g>
+        </defs>
+        <use href="#aramlat"/>
+        <use href="#aramlat" transform="translate(1440) scale(-1 1)"/>
+      </svg>
+      <div class="nyito-szoveg">
+        <div class="hely">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          Miskolc és környéke
+        </div>
+        <h1>Klímaszerelés és<br>karbantartás</h1>
+        <p>Lakossági klímaberendezések és hűtéstechnika</p>
+        <div class="gombok">
+          <a class="gomb" href="#kapcsolat">Ajánlatot kérek</a>
+          <a class="gomb atlatszo" href="#arak">Megnézem az árakat</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="markak" aria-label="Márkák, amelyekkel dolgozom">
+      <h2>Márkák, amelyekkel szívesen dolgozom</h2>
+      <div class="markasor">
+        <img src="Képek/daikin.webp" alt="Daikin">
+        <img src="Képek/gree.webp" alt="Gree">
+        <img src="Képek/midea.webp" alt="Midea">
+        <img src="Képek/fisher.webp" alt="Fisher">
+        <img src="Képek/lg.webp" alt="LG">
+      </div>
+    </section>
+
+    <section id="kalkulator" aria-labelledby="kalk-cim">
+      <h2 id="kalk-cim">Mennyibe kerülne klímával fűteni?</h2>
+      <p>Válassz egy téli hónapot, és hasonlítsd össze ugyanannak a területnek a fűtési költségeit.</p>
+      <noscript>A kalkulátor használatához engedélyezd a JavaScriptet.</noscript>
+      <div class="kalk-racs">
+        <div class="beallitasok">
+          <fieldset>
+            <legend>Mivel fűtöttél?</legend>
+            <div class="futesmod">
+              <label><input type="radio" name="futes" value="gaz" checked>Gázzal</label>
+              <label><input type="radio" name="futes" value="fa">Fával</label>
+              <label><input type="radio" name="futes" value="vegyes">Vegyesen</label>
+            </div>
+          </fieldset>
+          <div class="mezok">
+            <label>Fűtött terület (m²)
+              <input id="terulet" inputmode="decimal" value="60" required>
+            </label>
+            <label>Havi fűtésköltség (Ft)
+              <input id="koltseg" inputmode="numeric" value="15000" required>
+            </label>
+            <label class="teljes" id="gaz-valasztas">Gázár vagy mért fogyasztás
+              <select id="gazar">
+                <option value="2.865">Kedvezményes · 2,865 Ft/MJ</option>
+                <option value="22.002">Sáv feletti · 22,002 Ft/MJ</option>
+                <option value="mj">Mért fogyasztás (MJ)</option>
+              </select>
+            </label>
+            <label class="teljes" id="fa-valasztas" hidden>Melyik adatot tudod?
+              <select id="faadat">
+                <option value="kg">Az elégetett fa mennyiségét</option>
+                <option value="ar">A tűzifa kilónkénti árát</option>
+              </select>
+            </label>
+            <label class="teljes" id="vegyes-valasztas" hidden>Milyen tüzelőt használtál?
+              <select id="keverek">
+                <option value="gaz">Gázt és tűzifát</option>
+                <option value="szen">Szenet és tűzifát</option>
+                <option value="pellet">Pelletet és tűzifát</option>
+              </select>
+            </label>
+            <label id="gaz-mezo" hidden>Fűtési gázfogyasztás (MJ)
+              <input id="gazmj" inputmode="decimal" placeholder="pl. 5000" required>
+            </label>
+            <label id="fa-mezo" hidden>Tűzifa (kg)
+              <input id="fakg" inputmode="decimal" placeholder="pl. 400" required>
+            </label>
+            <label id="faar-mezo" hidden>Tűzifa ára (Ft/kg)
+              <input id="faar" inputmode="decimal" placeholder="pl. 60" required>
+            </label>
+            <label id="mas-mezo" hidden><span id="mas-nev">Szén (kg)</span>
+              <input id="maskg" inputmode="decimal" placeholder="pl. 100" required>
+            </label>
+          </div>
+          <p class="segitseg" id="utmutato"></p>
+          <details id="reszletek">
+            <summary>Áramárak és hatásfokok</summary>
+            <div class="mezok">
+              <label class="teljes">A1 tarifa (Ft/kWh)
+                <select id="sav">
+                  <option value="35.992">Kedvezményes · 35,992</option>
+                  <option value="70.104">Sáv feletti · 70,104</option>
+                  <option value="sajat">Saját átlagár</option>
+                </select>
+              </label>
+              <label id="egyedi-mezo" hidden>A1 ár (Ft/kWh)
+                <input id="egyedi" inputmode="decimal" placeholder="pl. 45" required>
+              </label>
+              <label>H ár (Ft/kWh)
+                <input id="har" inputmode="decimal" value="22,682" required>
+              </label>
+              <label>Klíma (SCOP)
+                <input id="scop" inputmode="decimal" value="4" required>
+              </label>
+              <label id="gaz-hatas">Gázfűtés hatásfoka (%)
+                <input id="gazszazalek" inputmode="decimal" value="90" required>
+              </label>
+              <label id="fa-hatas" hidden>Kályha, kazán hatásfoka (%)
+                <input id="faszazalek" inputmode="decimal" value="70" required>
+              </label>
+              <label id="fa-ertek" hidden>Tűzifa (kWh/kg)
+                <input id="faertek" inputmode="decimal" value="4,1" required>
+              </label>
+              <label id="mas-ertek" hidden><span id="mas-fajta"></span>
+                <input id="masertek" inputmode="decimal" required>
+              </label>
+            </div>
+            <p>Az alapterület az egy négyzetméterre jutó költséget határozza meg. A tüzelőanyag energiatartalmát a fűtés hatásfokával szorozzuk. Az így kapott hőt a klíma szezonális hatékonyságával (SCOP) osztva becsüljük a szükséges áramot. Hidegben a tényleges fogyasztás magasabb lehet.</p>
+            <p id="fa-info" hidden>A tűzifánál 20% nedvességtartalommal számolunk. Vegyes szilárd tüzelésnél mindkét anyaghoz ugyanazt a hatásfokot használjuk. Az értékeket a saját tüzelődhöz igazíthatod.</p>
+            <p>Források · <a href="https://www.mvmnext.hu/aram/pages/aloldal.jsp?id=1926709" target="_blank" rel="noopener">MVM áramdíjak</a> · <a href="https://www.mvmnext.hu/lakossagirezsi/gyakorikerdesek-foldgaz" target="_blank" rel="noopener">Gázárak</a> · <a href="https://www.forestresearch.gov.uk/tools-and-resources/fthr/biomass-energy-resources/reference-biomass/facts-figures/typical-calorific-values-of-fuels/" target="_blank" rel="noopener">Fűtőértékek</a></p>
+          </details>
+        </div>
+
+        <div class="eredmeny" aria-live="polite" aria-atomic="true">
+          <h3>Havi költségek</h3>
+          <p id="hiba" hidden></p>
+          <div id="becsles" hidden>
+            <div class="osszeg" id="most">
+              <div>Eddigi fűtés<strong></strong></div>
+              <div class="sav"><i></i></div>
+              <small></small>
+            </div>
+            <div class="osszeg" id="normal">
+              <div>Klíma · A1 tarifa<strong></strong></div>
+              <div class="sav"><i></i></div>
+              <small></small>
+            </div>
+            <div class="osszeg" id="kedvezmenyes">
+              <div>Klíma · H tarifa<strong></strong></div>
+              <div class="sav"><i></i></div>
+              <small></small>
+            </div>
+            <p id="aramigeny"></p>
+          </div>
+        </div>
+      </div>
+      <p class="megjegyzes">A becslés a havi energiaköltséget mutatja, alapdíj, telepítés és karbantartás nélkül. A H tarifa külön mérővel, jogosult készülékhez, október 15. és április 15. között vehető igénybe.</p>
+    </section>
+
+    <section id="szolgaltatasok" class="sotet">
+      <div class="keret">
+        <h2>Miben segíthetek?</h2>
+        <div class="harom">
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="6" width="42" height="22" rx="5"/><path d="M9 28v-6h30v6M34 12h4M16 33c0 5-3 7-7 7M24 33v10M32 33c0 5 3 7 7 7"/></svg>
+            <h3>Klímatelepítés</h3>
+            <p>Segítek kiválasztani a helyiséghez illő készüléket. Együtt kijelöljük a helyét, felszerelem, majd megmutatom a használatát.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31 30a13 13 0 0 1-26 0C5 22 18 6 18 6s4 5 7 10M11 30a7 7 0 0 0 7 7M35 3c1 8 2 10 10 11-8 1-9 3-10 11-1-8-2-10-10-11 8-1 9-3 10-11Z"/></svg>
+            <h3>Klímatisztítás</h3>
+            <p>Kitisztítom a szűrőket, a hőcserélőt és a ventilátort. Erősebb szennyeződésnél mosózsákos mélytisztítást végzek.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M42 12 33 21l-6-1-1-6 9-9a13 13 0 0 0-17 16L5 34a6 6 0 0 0 9 9l13-14a13 13 0 0 0 15-17Z"/><circle cx="10" cy="38" r="1"/></svg>
+            <h3>Karbantartás</h3>
+            <p>Átnézem a beltéri és a kültéri egységet, ellenőrzöm a vízelvezetést és próbaüzemmel zárom a munkát.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Az összegek mintaárak, a saját díjszabás szerint módosítandók. -->
+    <section class="keret osztott" id="arak">
+      <div>
+        <h2>Irányárak</h2>
+        <p>A pontos árat a helyszín, a csövezés hossza és a készülék típusa alapján adom meg. A szerelés előtt minden költséget egyeztetünk.</p>
+      </div>
+      <div class="arlista">
+        <details>
+          <summary>Alapszerelés <strong>85 000 Ft-tól</strong></summary>
+          <p>Egy 3,5 kW-os oldalfali split klíma telepítése legfeljebb 3 méter csövezéssel, egy faláttöréssel és beüzemeléssel. A készülék ára külön tétel.</p>
+        </details>
+        <details>
+          <summary>Karbantartás <strong>15 000 Ft-tól</strong></summary>
+          <p>Egy berendezés ellenőrzése és alapvető tisztítása. Több készülékre egyedi ajánlatot adok.</p>
+        </details>
+        <details>
+          <summary>Mélytisztítás <strong>20 000 Ft-tól</strong></summary>
+          <p>Egy beltéri egység alapos, mosózsákos átmosása. Akkor érdemes kérni, ha a ventilátoron vagy a hőcserélőn lerakódás látható.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Saját képekhez cseréld a referencia-1.webp, referencia-2.webp és referencia-3.webp fájlokat és a képaláírásokat. -->
+    <section id="referenciak" class="keret">
+      <h2>Referenciák</h2>
+      <p class="minta">A galériában jelenleg mintaképek láthatók.</p>
+      <div class="harom galeria">
+        <button>
+          <img src="Képek/referencia-1.webp" alt="Fehér beltéri egység egy világos nappaliban" loading="lazy">
+          <span>Nappali hűtése</span>
+        </button>
+        <button>
+          <img src="Képek/referencia-2.webp" alt="Kültéri egység fali konzolon egy családi ház homlokzatán" loading="lazy">
+          <span>Kültéri egység felszerelése</span>
+        </button>
+        <button>
+          <img src="Képek/referencia-3.webp" alt="Oldalfali klíma egy hálószobában" loading="lazy">
+          <span>Hálószobai klíma</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="rolam" class="keret osztott">
+      <img src="Képek/portre.webp" loading="lazy" alt="Illusztráció egy klímaszerelőről">
+      <div>
+        <h2>Velem egyeztetsz,<br>én is érkezem.</h2>
+        <p>Szűcs Sándor vagyok. Egyéni vállalkozóként Miskolcon és környékén foglalkozom lakossági klímaberendezésekkel és hűtéstechnikával. Már az első beszélgetésnél átbeszéljük, melyik szobában, mikor és mire használnád a klímát.</p>
+        <p>A helyszínen megmutatom, hol futna a csövezés, és hová kerülne a kültéri egység. A telepítés után is közvetlenül kereshetsz, ha kérdésed van.</p>
+        <a class="gomb" href="#kapcsolat">Ajánlatot kérek</a>
+      </div>
+    </section>
+
+    <section class="sotet" id="kapcsolat">
+      <div class="keret osztott">
+        <div>
+          <h2>Kérj ajánlatot!</h2>
+          <p>Írd meg, hol és milyen munkára lenne szükséged. Telepítésnél a szoba mérete, karbantartásnál a készülékek száma is segít.</p>
+          <a class="telefon" href="tel:+36307870200">06 30 787 0200</a>
+          <p>Ajánlatért jelenleg telefonon érhetsz el. Az űrlappal előkészítheted az üzenetet, az alábbi e-mail-cím egyelőre mintacím.</p>
+          <!-- Az e-mail-címet itt és az aszf.html fájlban is cseréld ki. -->
+          <a id="email" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+        <form method="post">
+          <label>Név<input name="nev" autocomplete="name" required maxlength="80"></label>
+          <label>Telefonszám<input name="telefon" autocomplete="tel" type="tel" required maxlength="30" pattern="(?=(?:.*[0-9]){7})[0-9+ \(\)\-]{7,30}" title="Legalább 7 számjegyet adj meg."></label>
+          <label>Település vagy városrész<input name="hely" autocomplete="address-level2" required maxlength="80"></label>
+          <label>Szolgáltatás
+            <select name="munka">
+              <option>Klímatelepítés</option>
+              <option>Klímatisztítás</option>
+              <option>Karbantartás</option>
+              <option>Egyéb kérdés</option>
+            </select>
+          </label>
+          <label class="teljes">Üzenet<textarea name="uzenet" rows="3" maxlength="700"></textarea></label>
+          <div class="teljes jogi-linkek">
+            <a href="aszf.html#adatkezeles" target="_blank" rel="noopener">Adatkezelési tájékoztató</a>
+            <a href="aszf.html#aszf" target="_blank" rel="noopener">ÁSZF</a>
+          </div>
+          <button class="gomb teljes" disabled>Levél összeállítása</button>
+          <noscript>A levél összeállításához engedélyezd a JavaScriptet, vagy hívj telefonon.</noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="fejlec">
+    <a href="#kezdes"><img class="logo" src="Képek/logo.svg" alt="Szűcs Sándor"></a>
+    <span>© 2026 Szűcs Sándor</span>
+    <a href="#kezdes">Vissza az oldal tetejére</a>
+  </footer>
+
+  <dialog id="kep" aria-label="Nagyított referenciafotó">
+    <button class="bezar" aria-label="Bezárás">×</button>
+    <img alt="">
+  </dialog>
+  <dialog id="level" aria-labelledby="level-cim">
+    <button class="bezar" aria-label="Bezárás">×</button>
+    <h3 id="level-cim">Ajánlatkérés</h3>
+    <p id="cimzett"></p>
+    <pre></pre>
+    <a class="gomb" id="kuldes">Levelező megnyitása</a>
+  </dialog>
+</body>
+</html>
